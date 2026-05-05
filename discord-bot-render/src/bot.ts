@@ -6,6 +6,7 @@ import {
   SlashCommandBuilder,
   ChatInputCommandInteraction,
   PermissionFlagsBits,
+  ActivityType,
 } from "discord.js";
 
 const TOKEN = process.env["DISCORD_BOT_TOKEN"];
@@ -45,6 +46,18 @@ const client = new Client({
 
 client.once("clientReady", async () => {
   console.log(`✅ البوت شغّال باسم: ${client.user?.tag}`);
+
+  client.user?.setPresence({
+    activities: [
+      {
+        name: "Respect Town",
+        type: ActivityType.Streaming,
+        url: "https://www.twitch.tv/respecttown",
+      },
+    ],
+    status: "online",
+  });
+
   for (const guild of client.guilds.cache.values()) {
     try {
       await registerCommands(guild.id);
